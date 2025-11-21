@@ -1,0 +1,143 @@
+{
+  "project_id": "H001",
+  "project_name": "Einfamilienhaus_Muster",
+  "date_created": "2025-11-21",
+  "components": [
+    {
+      "id": "A101",
+      "type": "IfcWall",
+      "name": "Aussenwand_Nord",
+      "level": "EG",
+      "properties": {
+        "material": "Beton",
+        "u_value": 0.25,
+        "fire_rating": "F90"
+      },
+      "geometry": {
+        "length_m": 10.0,
+        "height_m": 3.0
+      },
+      "relationships": [
+        "A102"
+      ]
+    },
+    {
+      "id": "A102",
+      "type": "IfcDoor",
+      "name": "Eingangstuer_1",
+      "level": "EG",
+      "properties": {
+        "is_external": true,
+        "lock_status": "UNLOCKED (Wartung abgeschlossen)"
+      },
+      "geometry": {
+        "width_m": 1.0,
+        "height_m": 2.1
+      },
+      "relationships": [
+        "A101"
+      ]
+    },
+    {
+      "id": "A103",
+      "type": "IfcWindow",
+      "name": "Fenster_Bad_EG",
+      "level": "EG",
+      "properties": {
+        "material": "PVC",
+        "u_value": 1.1,
+        "opening_mechanism": "TiltAndTurn"
+      },
+      "geometry": {
+        "width_m": 1.0,
+        "height_m": 1.0
+      }
+    },
+    {
+      "id": "K100",
+      "type": "Haustechnik",
+      "name": "Heizkessel",
+      "level": "KG",
+      "properties": {
+        "material": "Gas",
+        "u_value": 1.0,
+        "Lieferant": "Buderus"
+      },
+      "geometry": {
+        "description": "Details fehlen, manuell in JSON ergänzen."
+      }
+    },
+    {
+      "id": "F001",
+      "type": "Fenster",
+      "name": "Küchenfenster",
+      "level": "EG",
+      "properties": {
+        "material": "Aluminium",
+        "Lieferant": "rahmenlos",
+        "Einbaudatum": "2025-12-01",
+        "u_value": 0.3
+      },
+      "geometry": {
+        "width_m": 3.0,
+        "height_m": 1.5
+      }
+    },
+    {
+      "id": "F002",
+      "type": "Fenster",
+      "name": "Gartenfenster",
+      "level": "EG",
+      "properties": {
+        "material": "Aluminium",
+        "u_value": 0.3,
+        "Lieferant": "rahmenlos",
+        "Einbaudatum": "2025-12-01"
+      },
+      "geometry": {
+        "width_m": 2.0,
+        "height_m": 1.5
+      }
+    }
+  ],
+  "sensors": [
+    {
+      "sensor_id": "S101",
+      "location": "A102",
+      "data_type": "Temperature",
+      "unit": "C",
+      "last_value": 20.5
+    }
+  ],
+  "geographic_data": {
+    "latitude": 49.3245,
+    "longitude": 8.6432,
+    "crs": "EPSG:4326 (WGS 84)"
+  },
+  "maintenance_log": [
+    {
+      "timestamp": "2025-11-21T14:05:06.509972",
+      "component_id": "A102",
+      "task": "Scharniere gefettet, Lock_status geprüft",
+      "responsible": "Facility Management",
+      "status": "Completed"
+    },
+    {
+      "timestamp": "2025-11-26T14:11:27.087143",
+      "component_id": "K100",
+      "task": "Wartung alle 3 Jahre",
+      "responsible": "Buderus 069 0101",
+      "status": "Scheduled",
+      "due_date": "20251126T0900",
+      "document_link": "/Users/olivermark/Projekte/DigitalTwin/2017-09-12 Wartung Rolltor Kopie 4-1.pdf"
+    },
+    {
+      "timestamp": "2025-11-21T15:47:30.768166",
+      "component_id": "F100",
+      "task": "Fenster putzen",
+      "responsible": "Fensterputzfirma",
+      "status": "Scheduled",
+      "due_date": "20251110T0900"
+    }
+  ]
+}
